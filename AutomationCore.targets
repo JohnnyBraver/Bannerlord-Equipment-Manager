@@ -1,1 +1,13 @@
-<Project />
+<Project>
+  <PropertyGroup>
+    <CoreRevision>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)TradingCore.lock').Trim())</CoreRevision>
+    <CoreRoot>$(MSBuildThisFileDirectory).tmp/core/$(CoreRevision)/TradingCore</CoreRoot>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(CoreRoot)/TradingCore.csproj">
+      <Private Condition="'$(IsTestProject)' != 'true'">false</Private>
+    </ProjectReference>
+    <None Include="$(CoreRoot)/**/*.cs" Exclude="$(CoreRoot)/obj/**;$(CoreRoot)/bin/**" Link="SettlementAutomationCore/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" Condition="'$(IsTestProject)' == 'true'" />
+    <None Include="$(MSBuildThisFileDirectory)EquipmentManager/**/*.cs" Exclude="$(MSBuildThisFileDirectory)EquipmentManager/obj/**;$(MSBuildThisFileDirectory)EquipmentManager/bin/**" Link="EquipmentManager/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" Condition="'$(IsTestProject)' == 'true'" />
+  </ItemGroup>
+</Project>
