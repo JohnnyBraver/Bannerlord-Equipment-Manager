@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "EquipmentManager",
+  "version": "0.5.3",
+  "tag": "EquipmentManager-v0.5.3",
+  "commit": "bbb864bc1b7c9cf6b7503142d4aff10e7163ffe8",
+  "environmentCommit": "5553e12882929f4ce20f0ed6b49f055545121730",
+  "dotnetSdk": "8.0.403",
+  "nativeVersion": "v1.5.7",
+  "configuration": "Release",
+  "dependencyMode": "Development",
+  "dependencies": [
+    {
+      "id": "SettlementAutomationCore",
+      "repository": "Bannerlord-Automation-Core",
+      "version": "v0.7.2",
+      "commit": "072aff96a346dc99f7b37a06d88835d4515c514d"
+    }
+  ],
+  "package": {
+    "name": "EquipmentManager-0.5.3.zip",
+    "sha256": "9B4860BDBD8896C400057A68C469A2DBD52D52EE64582C0CB4F29E473A8B6738"
+  },
+  "metadataSha256": "01ADFC77BF8D1C0FE9C942E9F864DB80CA0401560780DDDC4297CA536A044D28"
+}
