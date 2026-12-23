@@ -2,6 +2,8 @@
 
 Automatically equip heroes, protect useful spare gear, and request exact armor, stealth, or hand-slot upgrades.
 
+[Development backlog](docs/backlog.md) contains open questions for future releases.
+
 ## Build and test
 
 Clone this repository as **Bannerlord-Equipment-Manager** directly inside
