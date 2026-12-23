@@ -37,4 +37,5 @@ Keep existing dropdown indices stable.
   filter eligible weapons. Include boundary values and manual locks.
 
 These observations come from the June 2026 feedback and the historical
-banner experiment. Keep the detailed feedback branch for reproduction.
+banner experiment. See the [Equipment Manager field notes](feedback-triage-2026-06-17.md#equipment-manager)
+for reproduction steps and examples of successful upgrades.

@@ -1,6 +1,8 @@
-# Temporary Feedback Triage - 2026-06-17
+# Field feedback from June 17, 2026
 
-Raw notes from live testing and feedback. This is intentionally temporary: keep the trail here, then split into focused fixes/issues once we start implementation.
+These observations predate the repository split. Use the [development backlog](backlog.md)
+for current Equipment Manager investigations. Reports still need reproduction
+against the current build. The other sections provide historical context.
 
 ## Trade Optimizer
 
@@ -26,6 +28,24 @@ Raw notes from live testing and feedback. This is intentionally temporary: keep 
   - Include all ingot types.
   - Default off.
   - This can probably be a simple toggle because ingots are player-made materials and do not behave like normal profit-traded market goods.
+
+## Equipment Manager
+
+- Add tier- or value-based weapon filtering for the smelting filter.
+  - Clarify whether this should use item tier, sell value, or offer both as selectable criteria.
+  - Keep weapon protection rules predictable so valuable or high-tier gear is not accidentally filtered for smelting.
+- Polearm upgrades sometimes appear to ignore swing capability and swap between swing-focused and thrust-focused weapons.
+  - Reproduce with a known swing polearm and thrust polearm, recording each weapon's `SwingDamage`, `SwingSpeed`, `ThrustDamage`, and `ThrustSpeed`.
+  - Trace `EquipmentComparison.ToWeaponRole`: it currently classifies polearms as swing when swing damage is positive and at least thrust damage, otherwise thrust. Then check `RolesAreCompatible` and `GetPrimaryMeleeDamage`/`GetPrimaryMeleeSpeed`, since the role match is required and the selected role controls which stats are scored.
+  - Confirm Bannerlord's reported weapon component values for affected items before changing the rule; hybrid polearms may need an explicit preference or role definition rather than a single damage comparison.
+  - Add decision diagnostics for weapon upgrades: candidate/current item id and name, weapon class/role, one- or two-handed usage, swing/thrust damage and speed, tier, calculated scores, and rejection reason. Current campaign logs record selected item names and score increase but not these source properties, so they cannot establish which property drove the observed change.
+  - Directional cross-class behavior to preserve/check: the user likes a one-handed sword upgrading to a one- or two-handed alternative, but is unsure that allowing the reverse (two-handed to one-handed) is intended. Reproduce that direction separately and make any cross-class rule explicit rather than weakening role compatibility across the board.
+- Investigate a report that automation seemingly tries to replace the whole inventory with shields.
+  - Cause is unknown; capture the exact trigger (manual optimize, settlement entry, or post-battle), settings, affected slots, and transfer log when reproducing.
+  - Trace shield candidates through `BuildAvailableEquipmentPool`, weapon slot matching/evaluation, `EquipAvailableItem`, and the `PartyEquipmentTransaction` transfer commands. Check whether a shield can be considered for an unexpected slot, whether repeated commands use stale inventory quantities, or whether automatic selling is involved.
+  - Add a regression case once the triggering path is known; verify both equipped slots and player inventory counts before and after.
+- Positive field feedback: equipment upgrades worked very well. The automatic purchase of a Pavise shield was a major improvement, and the user has not found a better replacement yet. Passive upgrades to weaker armor were also a major quality-of-life improvement over manual equipping.
+
 ## Core / Shared Automation
 
 - Consider adding a reserve-capacity concept to Core.
