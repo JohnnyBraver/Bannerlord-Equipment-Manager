@@ -2,5 +2,7 @@
   <Import Project="$(BannerlordBuildProps)" />
   <ItemGroup>
     <ProjectReference Include="..\..\EquipmentManager\EquipmentManager.csproj" AdditionalProperties="SkipBannerlordModuleCopy=true" />
+    <None Include="../../EquipmentManager/**/*.cs" Exclude="../../EquipmentManager/obj/**;../../EquipmentManager/bin/**" Link="EquipmentManager/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../../Bannerlord-Automation-Core/SettlementAutomationCore/**/*.cs" Exclude="../../../Bannerlord-Automation-Core/SettlementAutomationCore/obj/**;../../../Bannerlord-Automation-Core/SettlementAutomationCore/bin/**" Link="SettlementAutomationCore/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

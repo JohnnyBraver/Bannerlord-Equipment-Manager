@@ -5,12 +5,14 @@
     <FileVersion>0.5.2</FileVersion>
     <UseMCM>true</UseMCM>
     <UseUIExtenderEx>true</UseUIExtenderEx>
+    <BannerlordGameReferences>TaleWorlds.Core.ViewModelCollection;TaleWorlds.CampaignSystem.ViewModelCollection;TaleWorlds.InputSystem</BannerlordGameReferences>
     <HarmonySource>NuGet</HarmonySource>
-    <UseBannerlordCore>false</UseBannerlordCore>
-    <BannerlordGameReferences>TaleWorlds.Core;TaleWorlds.Core.ViewModelCollection;TaleWorlds.CampaignSystem;TaleWorlds.CampaignSystem.ViewModelCollection;TaleWorlds.Library;TaleWorlds.MountAndBlade;TaleWorlds.InputSystem;TaleWorlds.ObjectSystem;TaleWorlds.Localization</BannerlordGameReferences>
   </PropertyGroup>
   <Import Project="$(BannerlordBuildProps)" />
   <ItemGroup>
     <Reference Include="Microsoft.CSharp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../Bannerlord-Automation-Core/SettlementAutomationCore/SettlementAutomationCore.csproj" BannerlordModule="SettlementAutomationCore" Private="false" />
   </ItemGroup>
 </Project>

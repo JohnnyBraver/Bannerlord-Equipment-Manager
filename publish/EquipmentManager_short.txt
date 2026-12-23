@@ -1,1 +1,0 @@
-Automatically equip heroes, protect useful spare gear, and request exact armor, stealth, or hand-slot upgrades.
