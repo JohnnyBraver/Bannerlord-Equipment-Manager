@@ -65,6 +65,20 @@ current party hero weapon slots using `EquipmentComparison`. That lets
 optimize custom crafts toward real hero upgrades without duplicating Equipment
 Manager's role and preference math or coupling the two feature assemblies.
 
+## Shield size scoring outlier
+
+- The Reinforced Oval Shield (`southern_oval_shield`) has `weapon_length=435`
+  in the installed `shields.xml`. Among 75 entries with explicit lengths,
+  the next highest is 170. The Pavise has length 118 and 750 base HP versus
+  the oval's 360 HP. Balanced scoring gives length a 3x weight, allowing the
+  oval to win despite its lower durability.
+- Verify runtime values and whether the game exposes reliable shield collision
+  bounds. The XML length does not establish blocking area. Consider a validated
+  area measurement, or a bounded size contribution with a documented fallback
+  when bounds are unavailable. Avoid treating the outlier as a general scale.
+- Add regression tests for extreme length values, equal-stat comparisons and
+  all shield preferences. Check modified HP and preserve normal size tradeoffs.
+
 ## Improve equipment decision logging
 
 - Add an opt-in diagnostic mode that records each considered upgrade with the
